@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Edukatif: Underweight</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa; /* Biru muda */
+            color: #01579b; /* Biru gelap */
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1, h2 {
+            color: #0277bd; /* Biru sedang */
+        }
+        .section {
+            margin: 20px auto;
+            max-width: 600px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #0277bd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #0277bd;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #01579b;
+        }
+        #result, #quiz-result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .quiz-option {
+            display: block;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Aplikasi Edukatif: Underweight (Kurang Berat Badan)</h1>
+    <p>Selamat datang di aplikasi interaktif tentang underweight. Pelajari penyebab, gejala, dan cara mengatasinya dengan warna biru sebagai tema!</p>
+
+    <!-- Bagian Informasi -->
+    <div class="section">
+        <h2>Apa Itu Underweight?</h2>
+        <p>Underweight adalah kondisi di mana berat badan seseorang di bawah normal berdasarkan tinggi badan. Ini bisa disebabkan oleh kurang nutrisi, penyakit, atau gaya hidup. Gejala: mudah lelah, kekurangan energi, sistem kekebalan lemah.</p>
+        <p><strong>Tips Pencegahan:</strong> Makan makanan bergizi, olahraga teratur, konsultasi dokter jika perlu.</p>
+    </div>
+
+    <!-- Kalkulator BMI -->
+    <div class="section">
+        <h2>Kalkulator BMI</h2>
+        <p>Masukkan tinggi (cm) dan berat (kg) untuk menghitung BMI.</p>
+        <input type="number" id="height" placeholder="Tinggi (cm)">
+        <input type="number" id="weight" placeholder="Berat (kg)">
+        <button onclick="calculateBMI()">Hitung BMI</button>
+        <div id="result"></div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="section">
+        <h2>Quiz Interaktif</h2>
+        <p>Jawab pertanyaan berikut untuk belajar lebih dalam!</p>
+        <div id="quiz">
+            <p>1. Apa penyebab utama underweight?</p>
+            <label class="quiz-option"><input type="radio" name="q1" value="a"> Kurang makan</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="b"> Terlalu banyak olahraga</label>
+            <label class="quiz-option"><input type="radio" name="q1" value="c"> Kurang nutrisi atau penyakit</label>
+            
+            <p>2. Gejala underweight termasuk?</p>
+            <label class="quiz-option"><input type="radio" name="q2" value="a"> Mudah lelah</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="b"> Berat badan berlebih</label>
+            <label class="quiz-option"><input type="radio" name="q2" value="c"> Kulit kering</label>
+            
+            <button onclick="checkQuiz()">Periksa Jawaban</button>
+        </div>
+        <div id="quiz-result"></div>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            const height = document.getElementById('height').value / 100; // cm to m
+            const weight = document.getElementById('weight').value;
+            if (height > 0 && weight > 0) {
+                const bmi = (weight / (height * height)).toFixed(2);
+                let status = '';
+                if (bmi < 18.5) status = 'Underweight';
+                else if (bmi < 25) status = 'Normal';
+                else status = 'Overweight';
+                document.getElementById('result').innerText = `BMI Anda: ${bmi} (${status})`;
+            } else {
+                document.getElementById('result').innerText = 'Masukkan nilai yang valid!';
+            }
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            if (q1 && q1.value === 'c') score++;
+            if (q2 && q2.value === 'a') score++;
+            document.getElementById('quiz-result').innerText = `Skor Anda: ${score}/2. ${score === 2 ? 'Bagus!' : 'Coba lagi!'}`;
+        }
+    </script>
+</body>
+</html>
